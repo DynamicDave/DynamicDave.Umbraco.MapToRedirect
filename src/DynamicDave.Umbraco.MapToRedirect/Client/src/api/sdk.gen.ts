@@ -27,14 +27,14 @@ export class MapToRedirectService {
         });
     }
     
-    public static generate<ThrowOnError extends boolean = false>(options?: Options<GenerateData, ThrowOnError>): RequestResult<GenerateResponses, GenerateErrors, ThrowOnError> {
-        return (options?.client ?? client).post<GenerateResponses, GenerateErrors, ThrowOnError>({
+    public static generate<ThrowOnError extends boolean = false>(options: Options<GenerateData, ThrowOnError>): RequestResult<GenerateResponses, GenerateErrors, ThrowOnError> {
+        return (options.client ?? client).post<GenerateResponses, GenerateErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/umbraco/dynamicdave-maptoredirect/api/v1/generate',
             ...options,
             headers: {
                 'Content-Type': 'application/json',
-                ...options?.headers
+                ...options.headers
             }
         });
     }
@@ -87,15 +87,15 @@ export class MapToRedirectService {
         });
     }
     
-    public static createPlan<ThrowOnError extends boolean = false>(options?: Options<CreatePlanData, ThrowOnError>): RequestResult<CreatePlanResponses, CreatePlanErrors, ThrowOnError> {
-        return (options?.client ?? client).post<CreatePlanResponses, CreatePlanErrors, ThrowOnError>({
+    public static createPlan<ThrowOnError extends boolean = false>(options: Options<CreatePlanData, ThrowOnError>): RequestResult<CreatePlanResponses, CreatePlanErrors, ThrowOnError> {
+        return (options.client ?? client).post<CreatePlanResponses, CreatePlanErrors, ThrowOnError>({
             ...formDataBodySerializer,
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/umbraco/dynamicdave-maptoredirect/api/v1/plans',
             ...options,
             headers: {
                 'Content-Type': null,
-                ...options?.headers
+                ...options.headers
             }
         });
     }

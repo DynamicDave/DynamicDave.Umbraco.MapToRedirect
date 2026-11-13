@@ -1,4 +1,5 @@
 using DynamicDave.Umbraco.MapToRedirect.Sites;
+using Umbraco.Cms.Core.Models.PublishedContent;
 
 namespace DynamicDave.Umbraco.MapToRedirect.Tests;
 
@@ -37,6 +38,14 @@ public class InterfacePropertyTests
         var getter = InterfaceProperty.Getter<IDirect, string>("Name");
 
         Assert.Equal("Team", getter(new Implementation("Team")));
+    }
+
+    // The bindings UmbracoSiteCatalog uses, resolved against the Umbraco version the package is built against.
+    [Fact]
+    public void Resolves_the_IPublishedContent_properties_the_site_catalog_reads()
+    {
+        Assert.NotNull(InterfaceProperty.Getter<IPublishedContent, string>("Name"));
+        Assert.NotNull(InterfaceProperty.Getter<IPublishedContent, IReadOnlyDictionary<string, PublishedCultureInfo>>("Cultures"));
     }
 
     [Fact]

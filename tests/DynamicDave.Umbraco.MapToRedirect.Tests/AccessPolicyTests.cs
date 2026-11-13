@@ -14,7 +14,7 @@ public class AccessPolicyTests
         var id = 1;
         foreach (var alias in groupAliases)
         {
-            user.AddGroup(new ReadOnlyUserGroup(id++, Guid.NewGuid(), alias, null, null, null, alias, [], [], new HashSet<string>(), new HashSet<IGranularPermission>(), true));
+            user.AddGroup(new ReadOnlyUserGroup(id++, Guid.NewGuid(), alias, null, null, null, null, null, null, alias, [], [], new HashSet<string>(), new HashSet<IGranularPermission>(), true, false));
         }
 
         return user;

@@ -18,12 +18,16 @@ export type ErrorResponse = {
     error: string;
 };
 
+export type FileResult = Blob | File;
+
 export type GenerateRequest = {
     sitemapUrl: string;
     method: MatchMethod;
     rootKey: string;
     culture: string;
 };
+
+export type IFormFile = Blob | File;
 
 export type ImportCountsModel = {
     added: number;
@@ -45,8 +49,8 @@ export type ImportModel = {
     overwrite: boolean;
     counts: ImportCountsModel;
     state: ImportState;
-    undoneUtc?: string | null;
-    undoneBy?: string | null;
+    undoneUtc?: null | string;
+    undoneBy?: null | string;
 };
 
 export type ImportRowModel = {
@@ -54,13 +58,13 @@ export type ImportRowModel = {
     oldRoute: string;
     culture: string;
     outcome: ApplyOutcome;
-    newPageKey?: string | null;
-    replacedPageKey?: string | null;
-    replacedCreateDateUtc?: string | null;
-    oldUrl?: string | null;
-    newUrl?: string | null;
-    message?: string | null;
-    messageCode?: string | null;
+    newPageKey?: null | string;
+    replacedPageKey?: null | string;
+    replacedCreateDateUtc?: null | string;
+    oldUrl?: null | string;
+    newUrl?: null | string;
+    message?: null | string;
+    messageCode?: null | string;
     replacedAllCultures: boolean;
     undone: boolean;
 };
@@ -70,12 +74,12 @@ export type ImportRowsResponse = {
     items: Array<ImportRowModel>;
 };
 
-export type ImportState = 'Applied' | 'Partial' | 'Undone';
-
 export type ImportsResponse = {
     total: number;
     items: Array<ImportModel>;
 };
+
+export type ImportState = 'Applied' | 'Partial' | 'Undone';
 
 export type JobKind = 'Generate' | 'Apply' | 'Undo';
 
@@ -87,14 +91,14 @@ export type JobStateModel = {
     userName: string;
     startedUtc: string;
     heartbeatUtc: string;
-    completedUtc?: string | null;
+    completedUtc?: null | string;
     done: number;
     total: number;
     phase: string;
-    resultKey?: string | null;
-    resultKind: TempKind;
-    error?: string | null;
-    summary?: string | null;
+    resultKey?: null | string;
+    resultKind?: null | TempKind;
+    error?: null | string;
+    summary?: null | string;
     cancelRequested: boolean;
 };
 
@@ -122,14 +126,14 @@ export type PlanRowModel = {
     rowNumber: number;
     oldUrl: string;
     newUrl: string;
-    oldPath?: string | null;
-    route?: string | null;
-    pageKey?: string | null;
-    pagePath?: string | null;
+    oldPath?: null | string;
+    route?: null | string;
+    pageKey?: null | string;
+    pagePath?: null | string;
     outcome: PlanOutcome;
     reason: PlanReason;
-    currentPageKey?: string | null;
-    currentPagePath?: string | null;
+    currentPageKey?: null | string;
+    currentPagePath?: null | string;
     currentAllCultures: boolean;
 };
 
@@ -171,7 +175,7 @@ export type GetAccessResponses = {
 export type GetAccessResponse = GetAccessResponses[keyof GetAccessResponses];
 
 export type GenerateData = {
-    body?: GenerateRequest;
+    body: GenerateRequest;
     path?: never;
     query?: never;
     url: '/umbraco/dynamicdave-maptoredirect/api/v1/generate';
@@ -417,14 +421,14 @@ export type GetJobResultResponses = {
     /**
      * OK
      */
-    200: Blob | File;
+    200: FileResult;
 };
 
 export type GetJobResultResponse = GetJobResultResponses[keyof GetJobResultResponses];
 
 export type CreatePlanData = {
-    body?: {
-        file?: Blob | File;
+    body: {
+        file?: IFormFile;
     };
     path?: never;
     query?: {
@@ -461,7 +465,7 @@ export type CreatePlanResponses = {
 export type CreatePlanResponse = CreatePlanResponses[keyof CreatePlanResponses];
 
 export type ApplyPlanData = {
-    body?: ApplyRequest;
+    body: ApplyRequest;
     path: {
         id: string;
     };
