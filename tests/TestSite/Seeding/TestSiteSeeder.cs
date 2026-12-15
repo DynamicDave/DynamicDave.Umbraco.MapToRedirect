@@ -153,7 +153,6 @@ public class TestSiteSeeder(
         }
     }
 
-    // UpdateDomainsAsync exists on Umbraco 17 and 18 (GetAll / GetAssignedDomains were replaced by async variants in 17).
     private async Task SetDomainsAsync(IContent site, string defaultCulture, params (string Domain, string Culture)[] domains)
     {
         var model = new DomainsUpdateModel

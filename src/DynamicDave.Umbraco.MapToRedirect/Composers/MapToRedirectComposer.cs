@@ -47,7 +47,7 @@ public class MapToRedirectComposer : IComposer
 
         // Umbraco does not route paths with a file extension ("/about/team.html"), so their redirects are served by a
         // middleware that wraps the whole pipeline and only acts on the 404 those requests end with. Switched off by
-        // RedirectFileExtensionUrls; UmbracoPipelineFilter(name) and PrePipeline are the same on Umbraco 17 and 18.
+        // RedirectFileExtensionUrls.
         builder.Services.Configure<UmbracoPipelineOptions>(options => options.AddFilter(new UmbracoPipelineFilter(Constants.PackageName)
         {
             PrePipeline = app => app.UseMiddleware<ExtensionRedirectMiddleware>(),

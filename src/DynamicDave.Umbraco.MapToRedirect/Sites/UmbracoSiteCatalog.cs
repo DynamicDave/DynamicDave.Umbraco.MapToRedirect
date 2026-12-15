@@ -12,8 +12,6 @@ namespace DynamicDave.Umbraco.MapToRedirect.Sites;
 
 /// <summary>
 /// Reads sites and their published pages from Umbraco's published content cache and navigation structure.
-/// Only members present (with the same declaring type) in Umbraco 17.0.0 and 18 are compiled against; the
-/// IPublishedContent properties that moved to IPublishedElement in 18 are read through <see cref="InterfaceProperty"/>.
 /// </summary>
 public sealed class UmbracoSiteCatalog(
     IUmbracoContextFactory umbracoContextFactory,
@@ -24,11 +22,6 @@ public sealed class UmbracoSiteCatalog(
     IPublishedUrlProvider urlProvider) : ISiteCatalog
 {
     private static readonly string[] TitleAliases = ["title", "pageTitle", "metaTitle", "seoTitle"];
-
-    private static readonly Func<IPublishedContent, string> NameOf = InterfaceProperty.Getter<IPublishedContent, string>("Name");
-
-    private static readonly Func<IPublishedContent, IReadOnlyDictionary<string, PublishedCultureInfo>> CulturesOf =
-        InterfaceProperty.Getter<IPublishedContent, IReadOnlyDictionary<string, PublishedCultureInfo>>("Cultures");
 
     public IReadOnlyList<SiteInfo> GetSites()
     {
@@ -59,7 +52,7 @@ public sealed class UmbracoSiteCatalog(
                 assigned,
                 () => defaultCulture ??= languageService.GetDefaultIsoCodeAsync().GetAwaiter().GetResult());
 
-            sites.Add(new SiteInfo(rootKey, id.Result, NameOf(root), domains.Domains, domains.Cultures, domains.DomainsByCulture, domains.CultureDomains));
+            sites.Add(new SiteInfo(rootKey, id.Result, root.Name, domains.Domains, domains.Cultures, domains.DomainsByCulture, domains.CultureDomains));
         }
 
         return sites;
@@ -95,7 +88,7 @@ public sealed class UmbracoSiteCatalog(
         if (content is null) return null;
 
         // Variant content lists only its published cultures; invariant content has a single entry with an empty key.
-        var cultures = CulturesOf(content);
+        var cultures = content.Cultures;
         var cultureInfo = cultures.FirstOrDefault(c => string.Equals(c.Key, culture, StringComparison.OrdinalIgnoreCase)).Value;
         if (cultureInfo is null && !cultures.ContainsKey(string.Empty)) return null;
 
@@ -106,7 +99,7 @@ public sealed class UmbracoSiteCatalog(
         var path = UrlNormalizer.Normalize(url);
         if (path is null) return null;
 
-        var name = cultureInfo?.Name is { Length: > 0 } cultureName ? cultureName : NameOf(content);
+        var name = cultureInfo?.Name is { Length: > 0 } cultureName ? cultureName : content.Name;
         return new SitePage(key, path, UrlNormalizer.Slug(path), name, TitleOf(content, culture));
     }
 

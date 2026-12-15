@@ -1,5 +1,6 @@
 using Umbraco.Cms.Core.Models;
 using Umbraco.Cms.Core.Services;
+using Umbraco.Cms.Core.Services.OperationStatus;
 
 namespace DynamicDave.Umbraco.MapToRedirect.Tests.Fakes;
 
@@ -17,6 +18,11 @@ internal sealed class FakeRedirectUrlService : IRedirectUrlService
     public List<RedirectUrl> Rows { get; } = [];
 
     public List<Guid> Deleted { get; } = [];
+
+    /// <summary>When set, DeleteWithStatus behaves like a notification handler that cancels every delete.</summary>
+    public bool CancelDeletes { get; set; }
+
+    public int DeleteAttempts { get; private set; }
 
     public void Register(string url, Guid contentKey, string? culture = null)
     {
@@ -45,6 +51,18 @@ internal sealed class FakeRedirectUrlService : IRedirectUrlService
     }
 
     public void Delete(IRedirectUrl redirectUrl) => Delete(redirectUrl.Key);
+
+    public RedirectUrlOperationStatus DeleteWithStatus(Guid id)
+    {
+        DeleteAttempts++;
+        if (CancelDeletes)
+        {
+            return RedirectUrlOperationStatus.CancelledByNotification;
+        }
+
+        Delete(id);
+        return RedirectUrlOperationStatus.Success;
+    }
 
     public void DeleteContentRedirectUrls(Guid contentKey) => throw new NotSupportedException();
 

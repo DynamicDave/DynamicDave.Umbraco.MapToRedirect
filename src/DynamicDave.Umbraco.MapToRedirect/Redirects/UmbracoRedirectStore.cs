@@ -1,15 +1,12 @@
 using Umbraco.Cms.Core.Models;
 using Umbraco.Cms.Core.Services;
+using Umbraco.Cms.Core.Services.OperationStatus;
 
 namespace DynamicDave.Umbraco.MapToRedirect.Redirects;
 
-// Register and Delete(Guid) are obsolete in Umbraco 18; their *WithStatus replacements do not exist in 17.
-#pragma warning disable CS0618
-
 /// <summary>
-/// <see cref="IRedirectStore"/> over Umbraco's <see cref="IRedirectUrlService"/>, using only Register,
-/// GetMostRecentRedirectUrl(url, culture), GetAllRedirectUrls(pageIndex, pageSize, out total) and Delete(Guid), which
-/// are identical in Umbraco 17 and 18.
+/// <see cref="IRedirectStore"/> over Umbraco's <see cref="IRedirectUrlService"/>, using RegisterWithStatus,
+/// GetMostRecentRedirectUrl(url, culture), GetAllRedirectUrls(pageIndex, pageSize, out total) and DeleteWithStatus(Guid).
 /// </summary>
 /// <remarks>
 /// GetMostRecentRedirectUrl(url, culture) is the lookup Umbraco's ContentFinderByRedirectUrl uses: it returns the
@@ -46,7 +43,8 @@ public sealed class UmbracoRedirectStore(IRedirectUrlService redirectUrlService)
     }
 
     // The culture is stored as given: Umbraco's own tracking writes the ISO code ("nl-NL") for variant pages.
-    public void Add(string route, Guid pageKey, string culture) => redirectUrlService.Register(route, pageKey, culture);
+    // A registration cancelled by a notification handler is not reported, the same as the obsolete Register.
+    public void Add(string route, Guid pageKey, string culture) => redirectUrlService.RegisterWithStatus(route, pageKey, culture);
 
     // The lookup returns rows of the culture before culture-less ones, so this stops once only culture-less rows (or
     // none) are left.
@@ -54,11 +52,14 @@ public sealed class UmbracoRedirectStore(IRedirectUrlService redirectUrlService)
     {
         for (var i = 0; i < MaxDeletes && Find(route, culture) is [{ AllCultures: false } redirect]; i++)
         {
-            redirectUrlService.Delete(redirect.Key);
+            // Cancelled by a notification handler (or gone): the same row would be found again, so stop.
+            if (redirectUrlService.DeleteWithStatus(redirect.Key) != RedirectUrlOperationStatus.Success)
+            {
+                return;
+            }
         }
     }
 
     private static StoredRedirect ToStored(IRedirectUrl redirect) =>
         new(redirect.Key, redirect.Url, redirect.Culture ?? string.Empty, redirect.ContentKey, redirect.CreateDateUtc);
 }
-#pragma warning restore CS0618

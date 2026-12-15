@@ -111,6 +111,19 @@ public class UmbracoRedirectStoreTests
     }
 
     [Fact]
+    public void RemoveExact_stops_when_a_delete_is_cancelled()
+    {
+        _service.Register("1057/oud", PageA, "nl-NL");
+        _service.Register("1057/oud", PageB, "nl-NL");
+        _service.CancelDeletes = true;
+
+        Store.RemoveExact("1057/oud", "nl-NL");
+
+        Assert.Equal(1, _service.DeleteAttempts);
+        Assert.Equal(2, _service.Rows.Count);
+    }
+
+    [Fact]
     public void RemoveExact_keeps_a_culture_less_redirect()
     {
         _service.Register("1057/oud", PageA, string.Empty);
