@@ -4,7 +4,16 @@ Turns a CSV of old and new URLs into redirects in Umbraco's own redirect list, f
 
 The backoffice UI is localized in English, Dutch, German, French and Danish (`src/DynamicDave.Umbraco.MapToRedirect/Client/src/localization`).
 
-Umbraco 19 backoffice package (`DynamicDave.Umbraco.MapToRedirect`). See [the package README](src/DynamicDave.Umbraco.MapToRedirect/README.md) for what it does, configuration and limitations.
+Backoffice package for Umbraco 17, 18 and 19 (`DynamicDave.Umbraco.MapToRedirect`). See [the package README](src/DynamicDave.Umbraco.MapToRedirect/README.md) for what it does, configuration and limitations.
+
+## Versions and branches
+
+| Umbraco | Package version | Branch |
+| --- | --- | --- |
+| 19 | 19.x | `main` |
+| 17 and 18 | 18.0.x | `umbraco-17-18` |
+
+`main` always carries the newest Umbraco major; older lines keep their own branch for fixes.
 
 ## License
 
