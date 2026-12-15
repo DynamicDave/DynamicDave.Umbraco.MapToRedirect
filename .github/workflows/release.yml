@@ -23,11 +23,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check that the tag is on main
+      - name: Check that the tag is on umbraco-19
         run: |
-          git fetch origin main
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
-            echo "::error::Tag $GITHUB_REF_NAME does not point at a commit on main."
+          git fetch origin umbraco-19
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/umbraco-19; then
+            echo "::error::Tag $GITHUB_REF_NAME does not point at a commit on umbraco-19."
             exit 1
           fi
 

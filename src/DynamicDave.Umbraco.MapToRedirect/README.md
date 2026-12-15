@@ -13,7 +13,7 @@ Redirect targets are always published Umbraco pages. Sites with several root nod
 
     dotnet add package DynamicDave.Umbraco.MapToRedirect
 
-Supported Umbraco versions: **19.x** (net11.0), tested on 19.0.0-rc1. For Umbraco 17 and 18, use version 18.0.x of this package. The backoffice UI is available in English, Dutch, German, French and Danish.
+Supported Umbraco versions: **19.x** (net11.0), tested on 19.0.0. For Umbraco 17 and 18, use version 18.0.x of this package. The backoffice UI is available in English, Dutch, German, French and Danish.
 
 The package creates its tables with a package migration at startup. Sites with `Umbraco:CMS:Unattended:PackageMigrationsUnattended` set to `false` must run it from the backoffice (Packages section) first.
 

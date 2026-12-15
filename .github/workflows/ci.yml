@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [umbraco-19]
   pull_request:
   workflow_dispatch:
 
@@ -56,12 +56,12 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
 
       # The package supports Umbraco 19 and is built against its minimum 19 version. Also compile it against the
-      # newest Umbraco 19 (prereleases included), and install it in the TestSite on that version like a real site,
+      # newest Umbraco 19, and install it in the TestSite on that version like a real site,
       # failing on known advisories there too. Runs after the vulnerability check above, which reads the default restore.
       - name: Build against the newest Umbraco 19
         run: |
-          dotnet build src/${{ env.PACKAGE }} -c Release -p:SkipClientBuild=true "-p:UmbracoVersion=19.*-*"
-          dotnet build tests/TestSite -c Release -p:SkipClientBuild=true "-p:TestSiteUmbracoVersion=19.*-*" -p:FailOnVulnerablePackages=true
+          dotnet build src/${{ env.PACKAGE }} -c Release -p:SkipClientBuild=true "-p:UmbracoVersion=19.*"
+          dotnet build tests/TestSite -c Release -p:SkipClientBuild=true "-p:TestSiteUmbracoVersion=19.*" -p:FailOnVulnerablePackages=true
 
       - uses: actions/upload-artifact@v4
         with:

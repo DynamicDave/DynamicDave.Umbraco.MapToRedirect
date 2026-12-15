@@ -11,9 +11,9 @@
     <UmbracoAppLocalIcuVersion Condition="'$(UmbracoAppLocalIcuVersion)' == ''">72.1.0.3</UmbracoAppLocalIcuVersion>
     <!--
       Umbraco version the TestSite runs on. The package itself is still built against its own minimum version, like
-      on a real site. Run on another version with e.g. dotnet run -p:TestSiteUmbracoVersion=19.0.0
+      on a real site. Run on another version with e.g. dotnet run -p:TestSiteUmbracoVersion=19.1.0
     -->
-    <TestSiteUmbracoVersion Condition="'$(TestSiteUmbracoVersion)' == ''">19.0.0-rc1</TestSiteUmbracoVersion>
+    <TestSiteUmbracoVersion Condition="'$(TestSiteUmbracoVersion)' == ''">19.0.0</TestSiteUmbracoVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Umbraco.Cms" Version="$(TestSiteUmbracoVersion)" />
@@ -22,7 +22,9 @@
     <!--
       Patched versions of Umbraco's own transitive dependencies go here, pinned (CentralPackageTransitivePinningEnabled)
       so the CI vulnerability check passes. Remove an entry as soon as Umbraco references the patched version itself.
-      None at the moment.
+        Microsoft.Bcl.Cryptography 10.0.2 via Umbraco.Cms.Api.Common > OpenIddict > Microsoft.IdentityModel.Tokens:
+          GHSA-jhxf-6qff-p2jg (high)
     -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 </Project>

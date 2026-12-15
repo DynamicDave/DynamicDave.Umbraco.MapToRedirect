@@ -5,8 +5,8 @@
     <CentralPackageFloatingVersionsEnabled>true</CentralPackageFloatingVersionsEnabled>
     <!-- Supported Umbraco versions. The package is built against the lowest version in the range; the site that
          installs it resolves the actual version. CI also builds it against the newest 19.x. Override to compile
-         against another version, e.g. dotnet build -p:UmbracoVersion=19.0.0 -->
-    <UmbracoVersion Condition="'$(UmbracoVersion)' == ''">[19.0.0-rc1, 20.0.0)</UmbracoVersion>
+         against another version, e.g. dotnet build -p:UmbracoVersion=19.1.0 -->
+    <UmbracoVersion Condition="'$(UmbracoVersion)' == ''">[19.0.0, 20.0.0)</UmbracoVersion>
   </PropertyGroup>
   
   <ItemGroup>
